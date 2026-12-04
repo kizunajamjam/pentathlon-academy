@@ -81,6 +81,7 @@ E-3（選手の名前の掲載）は保護者の了解を取得済み。管理�
 2026年10月27日のコードレビューで見つかった15件は直した（お知らせ画像の自動縮小・削除の確認・画像ファイルの削除など）。
 
 - [ ] Supabase で `supabase/migrations/20261027_news_images_select.sql` を実行する（外した画像を置き場から消すために必要）
+- [ ] Supabase で `supabase/migrations/20261204_news_kin3_championship.sql` を実行する（お知らせ「蒲生貴之選手が近代３種日本選手権で優勝しました！！」を載せる。サイトの公開（写真ファイルの反映）が済んでから）
 
 - 開発時だけ使う lint の道具（`eslint-config-next` が使う micromatch）に「高」の脆弱性が5件。本番のサイトには含まれない。Next.js 側の更新を待つ
 - lint の警告1件（`app/src/app/layout.tsx` のフォント読み込み）。以前からあるもので動作には影響なし
