@@ -112,7 +112,7 @@ export const STAFF: Person[] = [
     name: "左海秀晃",
     title: "トレーニングサポート・大会サポート",
     bio: [
-      "オブスタクルスポーツ＆陸上競技（100m）現役選手",
+      "オブスタクルスポーツ＆陸上競技（ハードル）現役選手",
       "跳び箱23段（小学校規格2m50cm）",
       "OCR100m日本選手権出場",
     ],
@@ -451,6 +451,7 @@ export const ATHLETES: {
     designation: "水泳S指定",
     records: [
       { event: "第13回近代３種日本選手権", time: "優勝" },
+      { event: "第3回SASUKE甲子園", time: "ベスト4" },
       { event: "50m 自由形（短水路）", time: "24秒64" },
     ],
   },
