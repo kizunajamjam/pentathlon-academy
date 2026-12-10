@@ -57,7 +57,7 @@ export const COACHES: { name: string; title: string; bio: string[] }[] = [
     bio: [
       "大阪体育大学体育学部スポーツ教育学科卒業",
       "近代五種日本選手権出場",
-      "近代３種日本選手権優勝",
+      "近代３種日本選手権　通算５回優勝",
       "1500m 3分56秒34",
       "JSPO公認陸上競技コーチ1",
       "JSPO公認水泳上級教師",
@@ -66,6 +66,11 @@ export const COACHES: { name: string; title: string; bio: string[] }[] = [
       "日本オリンピックアカデミー会員",
       "オリンピック有望選手育成指導者としてJOCより表彰（2013年）",
     ],
+  },
+  {
+    name: "加藤修平",
+    title: "近代五種コーチ",
+    bio: ["近代五種日本選手権出場"],
   },
   {
     name: "宮下裕策",
