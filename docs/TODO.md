@@ -82,7 +82,6 @@ E-3（選手の名前の掲載）は保護者の了解を取得済み。管理�
 
 - [ ] Supabase で `supabase/migrations/20261027_news_images_select.sql` を実行する（外した画像を置き場から消すために必要）
 - [ ] Supabase で `supabase/migrations/20261205_athlete_gamo_sasuke.sql` を実行する（蒲生貴之選手の実績に「第3回SASUKE甲子園 ベスト4」を足す）
-- [ ] Supabase で `supabase/migrations/20261210_coach_kato_and_shoji.sql` を実行する（小路瑛さんの経歴を「近代３種日本選手権　通算５回優勝」に直し、加藤修平さんを指導者に加える）
 
 - 開発時だけ使う lint の道具（`eslint-config-next` が使う micromatch）に「高」の脆弱性が5件。本番のサイトには含まれない。Next.js 側の更新を待つ
 - lint の警告1件（`app/src/app/layout.tsx` のフォント読み込み）。以前からあるもので動作には影響なし
