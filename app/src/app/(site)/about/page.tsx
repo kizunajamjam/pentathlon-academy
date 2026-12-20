@@ -233,7 +233,6 @@ export default async function AboutPage() {
             title="強化選手規定"
             description="これまで取り組んできた競技がある方に向けて、種目ごとにひとつの目安として規定を示しています。入会の条件ではありませんので、届いていなくても構いません。"
           />
-          {/* 近代五種・近代３種そのものの規定を先に、続けて5種目それぞれの規定 */}
           <div className="mt-12 space-y-14">
             {[
               ...COMPETITION_STANDARDS,

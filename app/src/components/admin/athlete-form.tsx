@@ -36,9 +36,9 @@ export function AthleteForm({ athlete }: { athlete?: Athlete }) {
           defaultValue={athlete?.discipline ?? "swimming"}
           className={adminInput}
         >
-          {ATHLETE_CATEGORIES.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
+          {ATHLETE_CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
             </option>
           ))}
         </select>

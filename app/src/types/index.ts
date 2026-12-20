@@ -89,7 +89,6 @@ export type AthleteRecord = { event: string; time: string };
 export type Athlete = {
   id: string;
   name: string;
-  // 種目（近代五種・近代３種で指定された選手はその区分）
   discipline: AthleteCategory;
   // 強化選手規定のどの種目・ランクで指定されたか（例: 水泳S指定）
   designation: string;

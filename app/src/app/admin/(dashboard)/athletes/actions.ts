@@ -38,7 +38,9 @@ export async function saveAthlete(
   const isPublished = formData.get("isPublished") === "on";
 
   if (!name) return { message: "氏名を入力してください。" };
-  if (!ATHLETE_CATEGORIES.some((d) => d.id === discipline)) return { message: "種目を選択してください。" };
+  if (!ATHLETE_CATEGORIES.some((c) => c.id === discipline)) {
+    return { message: "種目を選択してください。" };
+  }
   if (!designation) return { message: "指定（例: 水泳S指定）を入力してください。" };
   if (!records) return { message: "記録は「種目 | 記録」の形で1行ずつ入力してください。" };
   if (!Number.isFinite(sortOrder)) return { message: "表示順は数字で入力してください。" };

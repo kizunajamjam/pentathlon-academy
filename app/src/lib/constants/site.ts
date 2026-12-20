@@ -445,9 +445,7 @@ export const DISCIPLINES: {
   },
 ];
 
-/*
- * 強化選手の区分（管理画面の「種目」プルダウン）。近代五種・近代３種を先に、続けて5種目。
- */
+// 強化選手の区分（管理画面の「種目」プルダウン）
 export const ATHLETE_CATEGORIES: { id: AthleteCategory; name: string }[] = [
   ...COMPETITION_STANDARDS.map(({ id, name }) => ({ id, name })),
   ...DISCIPLINES.map(({ id, name }) => ({ id, name })),
@@ -485,7 +483,6 @@ export const INQUIRY_CATEGORIES = [
  * 強化選手。
  *
  * designation は強化選手規定のどの種目・ランクで指定されたか。
- * discipline は種目。近代五種・近代３種の成績で指定された選手は pentathlon / kin3。
  * 記録は大会名や日付が未確認なので、種目と記録だけを載せている。
  * 大会での成績は、大会名と順位を同じ形（event に大会名、time に順位）で載せる。
  */
