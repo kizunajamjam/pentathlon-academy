@@ -2,6 +2,10 @@
 // 2028年ロサンゼルス五輪から馬術は廃止され、オブスタクル(obstacle)に置き換わった。
 export type DisciplineId = "fencing" | "obstacle" | "swimming" | "shooting" | "running";
 
+// 強化選手の指定区分。5種目に加えて、近代五種・近代３種そのものの成績で指定されることがある。
+export type CompetitionId = "pentathlon" | "kin3";
+export type AthleteCategory = DisciplineId | CompetitionId;
+
 export type NewsCategory = "notice" | "report" | "media" | "recruit";
 
 export type News = {
@@ -85,7 +89,7 @@ export type AthleteRecord = { event: string; time: string };
 export type Athlete = {
   id: string;
   name: string;
-  discipline: DisciplineId;
+  discipline: AthleteCategory;
   // 強化選手規定のどの種目・ランクで指定されたか（例: 水泳S指定）
   designation: string;
   records: AthleteRecord[];

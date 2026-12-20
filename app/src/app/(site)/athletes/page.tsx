@@ -49,7 +49,11 @@ export default async function AthletesPage() {
                     {a.records.map((r) => (
                       <div key={r.event} className="flex items-baseline justify-between gap-4 py-3">
                         <dt className="text-sm text-muted">{r.event}</dt>
-                        <dd className="font-display font-bold tabular-nums text-navy-800">
+                        {/*
+                          記録は縮めず、語の途中で折り返さない（「優勝（総合成績1位）」は括弧の前で折れる）。
+                          長すぎる記録だけは、幅の6割で折り返す。
+                        */}
+                        <dd className="max-w-[60%] shrink-0 text-right font-display font-bold tabular-nums text-navy-800 [overflow-wrap:break-word] [word-break:keep-all]">
                           {r.time}
                         </dd>
                       </div>
