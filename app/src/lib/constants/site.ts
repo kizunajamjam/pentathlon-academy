@@ -1,4 +1,10 @@
-import type { DisciplineId, EventCategory, NewsCategory } from "@/types";
+import type {
+  AthleteCategory,
+  CompetitionId,
+  DisciplineId,
+  EventCategory,
+  NewsCategory,
+} from "@/types";
 
 // ⚠️ 仮テキスト: 正式な文言・数値が決まり次第このファイルを差し替える。
 // 表示側のコンポーネントには文言を直書きせず、必ずここを参照させること。
@@ -74,7 +80,7 @@ export const COACHES: { name: string; title: string; bio: string[] }[] = [
   },
   {
     name: "宮下裕策",
-    title: "メディカルアドバイザー",
+    title: "メディカル・パフォーマンスコーチ",
     bio: [
       "京都大学医学部医学科卒業",
       "京都大学医学部附属病院勤務",
@@ -138,6 +144,8 @@ export const ADVISORS: Person[] = [
       "元近代五種ナショナルチーム監督",
       "公益社団法人日本近代五種協会 西日本支部長",
     ],
+    description:
+      "近代五種ナショナルチーム監督として国際大会で指揮をとる。イタリア、フランス、カナダ、エジプト等15ヶ国以上を転戦し、近代五種日本代表チームを率いた。",
   },
 ];
 
@@ -169,9 +177,12 @@ export const PARTNERS: { name: string; summary: string; url: string | null; phot
  * 競技紹介ページの各種目から「〇〇強化選手規定を見る」で
  * アカデミーについてページの #standards-<種目id> に飛ぶ。
  *
+ * 種目ごとの規定（STANDARDS）の前に、近代五種・近代３種そのものの成績による規定
+ * （COMPETITION_STANDARDS）を置く。アンカーは #standards-pentathlon / #standards-kin3。
+ *
  * 形は2種類。
  *   times   : 記録で判定する種目（水泳・ランニング）。男女別の表。
- *   ranking : ランキング・大会成績で判定する種目（フェンシング・オブスタクル・射撃）。
+ *   ranking : ランキング・大会成績で判定する種目（近代五種・近代３種・フェンシング・オブスタクル・射撃）。
  * どちらも S / A / B の3段階。
  *
  * 水泳の 200m / 400m 個人メドレーは、水泳選手の地力を測るための種目。
@@ -207,6 +218,31 @@ export type Standard =
       ranks: [string, string, string];
       notes: string[];
     };
+
+export const COMPETITION_STANDARDS: { id: CompetitionId; name: string; standard: Standard }[] = [
+  {
+    id: "pentathlon",
+    name: "近代五種",
+    standard: {
+      kind: "ranking",
+      lead: "近代五種日本選手権の成績を基準とします。",
+      column: "日本選手権順位",
+      ranks: ["1〜3位", "4〜8位", "9〜16位"],
+      notes: [],
+    },
+  },
+  {
+    id: "kin3",
+    name: "近代３種",
+    standard: {
+      kind: "ranking",
+      lead: "各カテゴリーについて、日本選手権の成績を基準とします。",
+      column: "日本選手権順位",
+      ranks: ["1〜3位", "4〜8位", "9〜16位"],
+      notes: [],
+    },
+  },
+];
 
 export const STANDARDS: Record<DisciplineId, Standard> = {
   fencing: {
@@ -409,6 +445,14 @@ export const DISCIPLINES: {
   },
 ];
 
+/*
+ * 強化選手の区分（管理画面の「種目」プルダウン）。近代五種・近代３種を先に、続けて5種目。
+ */
+export const ATHLETE_CATEGORIES: { id: AthleteCategory; name: string }[] = [
+  ...COMPETITION_STANDARDS.map(({ id, name }) => ({ id, name })),
+  ...DISCIPLINES.map(({ id, name }) => ({ id, name })),
+];
+
 export const NEWS_CATEGORY_LABEL: Record<NewsCategory, string> = {
   notice: "お知らせ",
   report: "活動報告",
@@ -441,24 +485,30 @@ export const INQUIRY_CATEGORIES = [
  * 強化選手。
  *
  * designation は強化選手規定のどの種目・ランクで指定されたか。
+ * discipline は種目。近代五種・近代３種の成績で指定された選手は pentathlon / kin3。
  * 記録は大会名や日付が未確認なので、種目と記録だけを載せている。
  * 大会での成績は、大会名と順位を同じ形（event に大会名、time に順位）で載せる。
  */
 export const ATHLETES: {
   name: string;
-  discipline: DisciplineId;
+  discipline: AthleteCategory;
   designation: string;
   records: { event: string; time: string }[];
 }[] = [
   {
     name: "蒲生貴之",
-    discipline: "swimming",
-    designation: "水泳S指定",
+    discipline: "kin3",
+    designation: "近代３種S指定",
     records: [
-      { event: "第13回近代３種日本選手権", time: "優勝" },
-      { event: "第3回SASUKE甲子園", time: "ベスト4" },
+      { event: "近代３種日本選手権 高校の部", time: "優勝（総合成績1位）" },
       { event: "50m 自由形（短水路）", time: "24秒64" },
     ],
+  },
+  {
+    name: "岡部安司朗",
+    discipline: "kin3",
+    designation: "近代３種S指定",
+    records: [{ event: "近代３種日本選手権 一般の部", time: "準優勝" }],
   },
   {
     name: "西川陽治",

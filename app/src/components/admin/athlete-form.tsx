@@ -6,7 +6,7 @@ import { AlertCircle } from "lucide-react";
 import { saveAthlete, type AthleteFormState } from "@/app/admin/(dashboard)/athletes/actions";
 import { AdminField, SubmitButton, adminInput } from "./form-ui";
 import { keepInputsOnSubmit } from "@/lib/form-submit";
-import { DISCIPLINES } from "@/lib/constants/site";
+import { ATHLETE_CATEGORIES } from "@/lib/constants/site";
 import type { Athlete } from "@/types";
 
 const INITIAL: AthleteFormState = {};
@@ -36,7 +36,7 @@ export function AthleteForm({ athlete }: { athlete?: Athlete }) {
           defaultValue={athlete?.discipline ?? "swimming"}
           className={adminInput}
         >
-          {DISCIPLINES.map((d) => (
+          {ATHLETE_CATEGORIES.map((d) => (
             <option key={d.id} value={d.id}>
               {d.name}
             </option>
@@ -44,7 +44,7 @@ export function AthleteForm({ athlete }: { athlete?: Athlete }) {
         </select>
       </AdminField>
 
-      <AdminField label="指定" htmlFor="designation" hint="強化選手規定の種目とランク。例: 水泳S指定">
+      <AdminField label="指定" htmlFor="designation" hint="強化選手規定の種目とランク。例: 水泳S指定、近代３種S指定">
         <input
           id="designation"
           name="designation"

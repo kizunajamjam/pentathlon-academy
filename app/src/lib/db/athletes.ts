@@ -6,12 +6,12 @@ import { unwrap } from "./unwrap";
 import { isUuid } from "@/lib/utils/uuid";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { ATHLETES } from "@/lib/constants/site";
-import type { Athlete, AthleteRecord, DisciplineId } from "@/types";
+import type { Athlete, AthleteCategory, AthleteRecord } from "@/types";
 
 type AthleteRow = {
   id: string;
   name: string;
-  discipline: DisciplineId;
+  discipline: AthleteCategory;
   designation: string;
   records: AthleteRecord[];
   sort_order: number;

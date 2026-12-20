@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Standards } from "@/components/ui/standards";
 import {
   ADVISORS,
+  COMPETITION_STANDARDS,
   DISCIPLINES,
   PARTNERS,
   SHOW_PLACEHOLDERS,
@@ -232,21 +233,22 @@ export default async function AboutPage() {
             title="強化選手規定"
             description="これまで取り組んできた競技がある方に向けて、種目ごとにひとつの目安として規定を示しています。入会の条件ではありませんので、届いていなくても構いません。"
           />
+          {/* 近代五種・近代３種そのものの規定を先に、続けて5種目それぞれの規定 */}
           <div className="mt-12 space-y-14">
-            {DISCIPLINES.map((d) => {
-              const standard = STANDARDS[d.id];
-              return (
-                <div key={d.id} id={`standards-${d.id}`} className="scroll-mt-24">
-                  <div className="flex items-center gap-3 border-b border-border pb-3">
-                    <DisciplineIcon id={d.id} className="h-10 w-10 shrink-0 object-contain" />
-                    <h3 className="text-lg text-navy-800">{d.name}強化選手規定</h3>
-                  </div>
-                  <div className="mt-6">
-                    <Standards standard={standard} />
-                  </div>
+            {[
+              ...COMPETITION_STANDARDS,
+              ...DISCIPLINES.map((d) => ({ id: d.id, name: d.name, standard: STANDARDS[d.id] })),
+            ].map((d) => (
+              <div key={d.id} id={`standards-${d.id}`} className="scroll-mt-24">
+                <div className="flex items-center gap-3 border-b border-border pb-3">
+                  <DisciplineIcon id={d.id} className="h-10 w-10 shrink-0 object-contain" />
+                  <h3 className="text-lg text-navy-800">{d.name}強化選手規定</h3>
                 </div>
-              );
-            })}
+                <div className="mt-6">
+                  <Standards standard={d.standard} />
+                </div>
+              </div>
+            ))}
           </div>
           <p className="mt-12 rounded-card border border-border bg-white px-5 py-4 text-sm leading-relaxed text-navy-700 sm:px-6">
             これまでの競技で積み上げてきた力は、近代五種でそのまま武器になります。

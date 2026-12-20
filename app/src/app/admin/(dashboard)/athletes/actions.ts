@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 
 import { getStaffForAction } from "@/lib/auth-guard";
 import { createAthlete, deleteAthlete, updateAthlete } from "@/lib/db/athletes";
-import { DISCIPLINES } from "@/lib/constants/site";
-import type { AthleteRecord, DisciplineId } from "@/types";
+import { ATHLETE_CATEGORIES } from "@/lib/constants/site";
+import type { AthleteCategory, AthleteRecord } from "@/types";
 
 export type AthleteFormState = { message?: string };
 
@@ -31,14 +31,14 @@ export async function saveAthlete(
   if (!staff) return { message: "権限がありません。再度ログインしてください。" };
 
   const name = String(formData.get("name") ?? "").trim();
-  const discipline = String(formData.get("discipline") ?? "") as DisciplineId;
+  const discipline = String(formData.get("discipline") ?? "") as AthleteCategory;
   const designation = String(formData.get("designation") ?? "").trim();
   const records = parseRecords(String(formData.get("records") ?? ""));
   const sortOrder = Number.parseInt(String(formData.get("sortOrder") ?? "0"), 10);
   const isPublished = formData.get("isPublished") === "on";
 
   if (!name) return { message: "氏名を入力してください。" };
-  if (!DISCIPLINES.some((d) => d.id === discipline)) return { message: "種目を選択してください。" };
+  if (!ATHLETE_CATEGORIES.some((d) => d.id === discipline)) return { message: "種目を選択してください。" };
   if (!designation) return { message: "指定（例: 水泳S指定）を入力してください。" };
   if (!records) return { message: "記録は「種目 | 記録」の形で1行ずつ入力してください。" };
   if (!Number.isFinite(sortOrder)) return { message: "表示順は数字で入力してください。" };
