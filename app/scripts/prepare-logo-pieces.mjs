@@ -1,7 +1,9 @@
 /*
  * 白地のロゴ（assets/logo-flat.jpg）から、単独で使う競技アイコンを切り出す。
  *
- *   public/icons/{競技}.png   競技アイコン（各面を金の縁ごと切り抜き、背景は透明）
+ *   public/icons/{競技}.png      競技アイコン（各面を金の縁ごと切り抜き、背景は透明）
+ *   public/icons/pentathlon.png  近代五種のアイコン（5面。中央の P と星はくり抜く）
+ *   public/icons/kin3.png        近代３種のアイコン（水泳・射撃・ランニングの3面）
  *
  * 実行: node scripts/prepare-logo-pieces.mjs   （app/ で実行）
  * 確認用の画像を見たいときは DEBUG_DIR=/tmp/pieces を付ける。
@@ -611,18 +613,15 @@ function alphaBox(buf) {
   return { x0, y0, x1, y1 };
 }
 
-// ── 競技アイコン（各面を透明の正方形の中央に置く） ──
-for (const id of ORDER) {
-  // 切り出す範囲は、実際に塗った範囲（透明でない画素）から取る。
-  // 四角形の角だけで決めると、オブスタクルの山の先端（四角形の外）が欠ける
-  const box = alphaBox(overlays[id]);
+// 透明な正方形の中央に、box の範囲を ICON_FILL の大きさで置く
+async function writeIcon(buf, box, file) {
   const w = box.x1 + 1 - box.x0;
   const h = box.y1 + 1 - box.y0;
   const target = Math.round(ICON * ICON_FILL);
   const scale = target / Math.max(w, h);
   const rw = Math.round(w * scale);
   const rh = Math.round(h * scale);
-  const piece = await sharp(overlays[id], { raw: { width: OUT, height: OUT, channels: 4 } })
+  const piece = await sharp(buf, { raw: { width: OUT, height: OUT, channels: 4 } })
     .extract({ left: box.x0, top: box.y0, width: w, height: h })
     .resize(rw, rh, { kernel: "lanczos3" })
     .png()
@@ -630,8 +629,44 @@ for (const id of ORDER) {
   await sharp({ create: { width: ICON, height: ICON, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: piece, left: Math.round((ICON - rw) / 2), top: Math.round((ICON - rh) / 2) }])
     .png({ compressionLevel: 9 })
-    .toFile(`public/icons/${id}.png`);
+    .toFile(file);
 }
+
+// 複数の面を1枚にまとめる。隣り合う面の境は互いの半透明の縁が補い合うので、
+// 透明度は足し合わせる（重ねて描くと境に細い隙間が見える）
+function combine(ids) {
+  const buf = Buffer.alloc(OUT * OUT * 4);
+  for (let i = 0; i < OUT * OUT; i++) {
+    let a = 0;
+    const rgb = [0, 0, 0];
+    for (const id of ids) {
+      const o = overlays[id];
+      const ai = o[i * 4 + 3];
+      if (!ai) continue;
+      for (let c = 0; c < 3; c++) rgb[c] += o[i * 4 + c] * ai;
+      a += ai;
+    }
+    if (!a) continue;
+    for (let c = 0; c < 3; c++) buf[i * 4 + c] = Math.round(rgb[c] / a);
+    buf[i * 4 + 3] = Math.min(255, a);
+  }
+  return buf;
+}
+
+// ── 競技アイコン（各面を透明の正方形の中央に置く） ──
+for (const id of ORDER) {
+  // 切り出す範囲は、実際に塗った範囲（透明でない画素）から取る。
+  // 四角形の角だけで決めると、オブスタクルの山の先端（四角形の外）が欠ける
+  await writeIcon(overlays[id], alphaBox(overlays[id]), `public/icons/${id}.png`);
+}
+
+// ── 近代五種・近代３種のアイコン ──
+// 近代五種は5面すべて（中央の P と星はくり抜く）、近代３種は水泳・射撃・ランニングの3面だけ
+// （オーナー指定）。どちらも五角形全体の位置に置くので、近代３種は抜いた面のぶん空く。
+const allFaces = combine(ORDER);
+const markBox = alphaBox(allFaces);
+await writeIcon(allFaces, markBox, "public/icons/pentathlon.png");
+await writeIcon(combine(["swimming", "shooting", "running"]), markBox, "public/icons/kin3.png");
 
 // ── 確認用：検出した多角形を元画像に描く ──
 if (DEBUG_DIR) {

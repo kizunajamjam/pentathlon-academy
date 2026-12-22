@@ -482,7 +482,7 @@ export const INQUIRY_CATEGORIES = [
 /*
  * 強化選手。
  *
- * designation は強化選手規定のどの種目・ランクで指定されたか。
+ * designation は強化選手規定のどの種目・ランクで指定されたか。複数あるときは「・」で区切る。
  * 記録は大会名や日付が未確認なので、種目と記録だけを載せている。
  * 大会での成績は、大会名と順位を同じ形（event に大会名、time に順位）で載せる。
  */
@@ -495,7 +495,7 @@ export const ATHLETES: {
   {
     name: "蒲生貴之",
     discipline: "kin3",
-    designation: "近代３種S指定",
+    designation: "近代３種S指定・水泳S指定",
     records: [
       { event: "近代３種日本選手権 高校の部", time: "優勝（総合成績1位）" },
       { event: "50m 自由形（短水路）", time: "24秒64" },
