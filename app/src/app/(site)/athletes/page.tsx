@@ -40,9 +40,16 @@ export default async function AthletesPage() {
                       id={a.discipline}
                       className="h-12 w-12 shrink-0 object-contain"
                     />
-                    <span className="inline-flex rounded-full bg-navy-800 px-3 py-1 text-xs font-bold text-white">
-                      {a.designation}
-                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {a.designation.split("・").map((d) => (
+                        <span
+                          key={d}
+                          className="inline-flex rounded-full bg-navy-800 px-3 py-1 text-xs font-bold text-white"
+                        >
+                          {d}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                   <p className="mt-4 font-display text-xl font-bold text-navy-800">{a.name}</p>
                   <dl className="mt-4 divide-y divide-border border-y border-border">

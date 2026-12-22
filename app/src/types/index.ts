@@ -90,7 +90,7 @@ export type Athlete = {
   id: string;
   name: string;
   discipline: AthleteCategory;
-  // 強化選手規定のどの種目・ランクで指定されたか（例: 水泳S指定）
+  // 強化選手規定のどの種目・ランクで指定されたか（例: 水泳S指定）。複数あるときは「・」で区切る
   designation: string;
   records: AthleteRecord[];
   sortOrder: number;

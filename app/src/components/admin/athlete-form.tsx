@@ -44,7 +44,7 @@ export function AthleteForm({ athlete }: { athlete?: Athlete }) {
         </select>
       </AdminField>
 
-      <AdminField label="指定" htmlFor="designation" hint="強化選手規定の種目とランク。例: 水泳S指定、近代３種S指定">
+      <AdminField label="指定" htmlFor="designation" hint="強化選手規定の種目とランク。複数あるときは「・」で区切る。例: 近代３種S指定・水泳S指定">
         <input
           id="designation"
           name="designation"

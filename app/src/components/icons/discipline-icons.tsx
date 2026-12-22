@@ -11,8 +11,7 @@ import type { AthleteCategory } from "@/types";
  * 48px 以下にすると選手のシルエットが潰れて競技を判別できない。
  * 小さく示したい箇所では DISCIPLINES の chip（色の丸）を使う。
  *
- * 近代五種・近代３種（強化選手の指定区分）は特定の面ではないので、
- * 五角形のマーク全体（icons/pentathlon.png）を出す。
+ * 近代五種（pentathlon）・近代３種（kin3）は、使う面だけを五角形の位置のまま並べたもの。
  */
 export function DisciplineIcon({
   id,
@@ -25,7 +24,7 @@ export function DisciplineIcon({
 }) {
   return (
     <Image
-      src={`/icons/${id === "kin3" ? "pentathlon" : id}.png`}
+      src={`/icons/${id}.png`}
       alt=""
       width={size}
       height={size}
