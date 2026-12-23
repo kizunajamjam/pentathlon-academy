@@ -131,12 +131,12 @@ export default function DisciplinesPage() {
 
               {d.photo ? (
                 <Image
-                  src={d.photo}
+                  src={d.photo.src}
                   alt={`${d.name}の練習風景`}
-                  width={1200}
-                  height={d.id === "obstacle" ? 855 : d.id === "running" ? 1320 : 829}
-                  className={`aspect-[4/3] w-full rounded-card object-cover ${
-                    d.id === "running" ? "object-[50%_35%]" : ""
+                  width={d.photo.width}
+                  height={d.photo.height}
+                  className={`${d.photo.aspect ?? "aspect-[4/3]"} w-full rounded-card object-cover ${
+                    d.photo.position ?? ""
                   } ${reversed ? "lg:order-1" : ""}`}
                 />
               ) : (

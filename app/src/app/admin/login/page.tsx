@@ -40,7 +40,7 @@ export default function AdminLoginPage({ searchParams }: { searchParams: Promise
   const notice = link ? LINK_NOTICES[link] : undefined;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy-800 px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-navy-800 px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-black p-1.5">
@@ -114,6 +114,6 @@ export default function AdminLoginPage({ searchParams }: { searchParams: Promise
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

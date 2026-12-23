@@ -6,7 +6,7 @@ import type {
   NewsCategory,
 } from "@/types";
 
-// ⚠️ 仮テキスト: 正式な文言・数値が決まり次第このファイルを差し替える。
+// サイトの文言・数値はここにまとめる。
 // 表示側のコンポーネントには文言を直書きせず、必ずここを参照させること。
 //
 // tel / address が null なのは未確認だからではなく「出さない」という判断。
@@ -359,7 +359,8 @@ export const DISCIPLINES: {
   // 練習内容の下に添える補足（任意）
   trainingNote?: string;
   // public/photos/ 配下の練習写真（任意）。無い種目は PhotoSlot が出る。
-  photo?: string;
+  // width / height は写真の実寸。表示は 4:3 に切り抜く（aspect で上書きできる）。
+  photo?: { src: string; width: number; height: number; aspect?: string; position?: string };
   text: string;
   bg: string;
   border: string;
@@ -379,7 +380,7 @@ export const DISCIPLINES: {
       "距離感をつくる練習",
       "1分間の総当たり形式の実戦",
     ],
-    photo: "/photos/fencing.jpg",
+    photo: { src: "/photos/fencing.jpg", width: 1200, height: 829 },
     // 文字色だけ一段濃くしている。gold-600 は白地で 3.66:1 しかなく、
     // 競技の説明文やスケジュールの種目名が読みにくかった（要 4.5:1）。
     // 丸や面に使う gold-500 は図形なので、そのままでよい。
@@ -396,7 +397,7 @@ export const DISCIPLINES: {
     detail:
       "モンキーバーやフィニッシュウォールなど8つの障害が並ぶコースを、次々に越えて駆け抜ける種目です。腕・体幹・脚をまんべんなく使うため、身体づくりの土台になります。",
     training: ["スイング・ぶら下がりの基礎", "体幹と握力のトレーニング", "コースを通しで走る実戦形式"],
-    photo: "/photos/obstacle.jpg",
+    photo: { src: "/photos/obstacle.jpg", width: 1200, height: 855 },
     text: "text-obstacle-500",
     bg: "bg-obstacle-50",
     border: "border-obstacle-500/20",
@@ -411,6 +412,8 @@ export const DISCIPLINES: {
     detail:
       "スタートから浮き上がり、ストローク、ターン、タッチ、一つひとつの技術がタイムを左右する。",
     training: ["フォーム改善のドリル", "CSS理論に基づく強度設定", "タイム測定"],
+    // 横長（約2:1）で、4:3 に切ると泳いでいる人の手先と足先が切れるため、元の比率のまま出す
+    photo: { src: "/photos/swimming.jpg", width: 1131, height: 573, aspect: "aspect-[1131/573]" },
     text: "text-swim-500",
     bg: "bg-swim-50",
     border: "border-swim-500/20",
@@ -437,7 +440,7 @@ export const DISCIPLINES: {
     detail:
       "射撃とランニングを交互に繰り返す「レーザーラン」として行われ、近代五種の最終種目です。ここまでの得点差がスタート時間の差になるため、順位がそのまま目に見える形で競われます。距離は3000m（600m×5）です。",
     training: ["走り方の基礎", "ダニエルズ理論に基づく強度設定", "射撃と組み合わせた実戦形式"],
-    photo: "/photos/running.jpg",
+    photo: { src: "/photos/running.jpg", width: 657, height: 722, position: "object-[50%_35%]" },
     text: "text-navy-800",
     bg: "bg-navy-50",
     border: "border-navy-200",

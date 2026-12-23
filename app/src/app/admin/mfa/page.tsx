@@ -30,7 +30,7 @@ export default async function AdminMfaPage({
   const enrolled = (factors?.totp.length ?? 0) > 0;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy-800 px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-navy-800 px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-black p-1.5">
@@ -48,6 +48,6 @@ export default async function AdminMfaPage({
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
