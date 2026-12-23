@@ -3,7 +3,7 @@
  * 現在は、ヘッダー・ファビコン・OGP を scripts/prepare-logo-glow.mjs で、
  * 競技ごとの面を scripts/prepare-logo-pieces.mjs で作っている。
  *
- * public/logo.png から、サイトで使う画像を切り出す。
+ * assets/logo-glow.png から、サイトで使う画像を切り出す。
  *
  *   public/icons/{競技}.png          各面（競技アイコン・余白を詰めたもの）
  *   public/icons/overlay-{競技}.png  同じ面をロゴ全体と同じ座標に置いたもの
@@ -42,7 +42,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const SRC = "public/logo.png";
+const SRC = "assets/logo-glow.png";
 const OUT_ICONS = "public/icons";
 
 const { data, info } = await sharp(SRC).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

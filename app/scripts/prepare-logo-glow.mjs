@@ -1,5 +1,5 @@
 /*
- * 黒背景・発光版のロゴ（public/logo.png）から、サイトで使う画像を切り出す。
+ * 黒背景・発光版のロゴ（assets/logo-glow.png）から、サイトで使う画像を切り出す。
  *
  *   public/logo-mark.png               五角形マークのみ（正方形・ヘッダー用）
  *   public/icons/overlay-{競技}.png    各面をマークと同じ座標に置いたもの（トップの組み上がり用）
@@ -35,7 +35,7 @@
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const SRC = "public/logo.png";
+const SRC = "assets/logo-glow.png";
 const ORDER = ["fencing", "obstacle", "swimming", "shooting", "running"];
 const OUT = 512;
 
