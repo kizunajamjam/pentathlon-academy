@@ -427,6 +427,8 @@ export const DISCIPLINES: {
     detail:
       "レーザーピストルを使い、決められた的を狙います。走った直後の高い心拍のなかで正確に撃つ必要があるため、身体をどう落ち着かせるかが鍵になります。",
     training: ["据銃姿勢と呼吸の合わせ方", "静止状態での練習", "走行後の実践練習"],
+    // 横長（16:9）を 4:3 に切るので、構えている選手と銃口の先が入る位置に寄せる
+    photo: { src: "/photos/shooting.jpg", width: 1179, height: 663, position: "object-[42%_50%]" },
     text: "text-shoot-500",
     bg: "bg-shoot-50",
     border: "border-shoot-500/20",

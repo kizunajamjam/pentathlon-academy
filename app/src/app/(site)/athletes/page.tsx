@@ -54,12 +54,16 @@ export default async function AthletesPage() {
                   <p className="mt-4 font-display text-xl font-bold text-navy-800">{a.name}</p>
                   <dl className="mt-4 divide-y divide-border border-y border-border">
                     {a.records.map((r) => (
-                      <div key={r.event} className="flex items-baseline justify-between gap-4 py-3">
-                        <dt className="text-sm text-muted">{r.event}</dt>
+                      // 大会名が2行になっても、記録はその上下の真ん中に置く
+                      <div key={r.event} className="flex items-center justify-between gap-4 py-3">
                         {/*
-                          記録は縮めず、語の途中で折り返さない（「優勝（総合成績1位）」は括弧の前で折れる）。
-                          長すぎる記録だけは、幅の6割で折り返す。
+                          大会名は語の途中で折り返さない（「近代３種日本選手権 高校の部」は空白で折れる）。
+                          記録は縮めず、同じく語の途中で折り返さない（「優勝（総合成績1位）」は括弧の前で折れる）。
+                          どちらも、収まらないほど長いときだけ途中で折り返す。記録は幅の6割まで。
                         */}
+                        <dt className="text-sm text-muted [overflow-wrap:anywhere] [word-break:keep-all]">
+                          {r.event}
+                        </dt>
                         <dd className="max-w-[60%] shrink-0 text-right font-display font-bold tabular-nums text-navy-800 [overflow-wrap:break-word] [word-break:keep-all]">
                           {r.time}
                         </dd>
