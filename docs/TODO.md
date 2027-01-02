@@ -82,5 +82,6 @@ E-3（選手の名前の掲載）は保護者の了解を取得済み。管理�
 2026年12月23日のレビューで見つかった5件も直した（過去の大会・404ページの文字の濃さ、Next.js の更新、古いコメント、元のロゴ画像を公開フォルダから `app/assets/` へ移動）。
 
 - [ ] Supabase で `supabase/migrations/20261027_news_images_select.sql` を実行する（外した画像を置き場から消すために必要）
+- [ ] Supabase で `supabase/migrations/20270102_athlete_ota.sql` を実行する（太田優選手を近代３種S指定で追加）
 
 - lint の警告1件（`app/src/app/layout.tsx` のフォント読み込み）。以前からあるもので動作には影響なし
