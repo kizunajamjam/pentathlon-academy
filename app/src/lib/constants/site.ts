@@ -507,6 +507,12 @@ export const ATHLETES: {
     ],
   },
   {
+    name: "太田優",
+    discipline: "kin3",
+    designation: "近代３種S指定",
+    records: [{ event: "近代３種日本選手権 一般の部", time: "優勝" }],
+  },
+  {
     name: "岡部安司朗",
     discipline: "kin3",
     designation: "近代３種S指定",
